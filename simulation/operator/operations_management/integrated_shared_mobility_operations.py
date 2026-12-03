@@ -204,7 +204,7 @@ class IntegratedSharedMobilityOperations(Operations):
             )
         return operator.demand_monitor
 
-    def execute(self) -> Generator[Event, Any, None]:
+    def execute(self) -> Generator[Event, Any]:
         """Run the operations cycles: charging first, then relocation until the cycle ends.
 
         Yields
