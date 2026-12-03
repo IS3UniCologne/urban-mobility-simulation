@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.6.0](https://github.com/IS3UniCologne/urban-mobility-simulation/compare/v0.5.2...v0.6.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* Python 3.11 and 3.12 are no longer supported.
+* **ride_hailing_allocation_engine:** results change for every ride-hailing scenario
+
+### Features
+
+* support Python 3.13 to 3.15 ([#445](https://github.com/IS3UniCologne/urban-mobility-simulation/issues/445)) ([63b02c1](https://github.com/IS3UniCologne/urban-mobility-simulation/commit/63b02c106061af0bc1c4ad01980c15635b2d271d))
+
+
+### Bug Fixes
+
+* **ride_hailing_allocation_engine:** predict the pickup leg from the user's origin ([#437](https://github.com/IS3UniCologne/urban-mobility-simulation/issues/437)) ([b4aa510](https://github.com/IS3UniCologne/urban-mobility-simulation/commit/b4aa5104987e384b153d24172b29f19f27068e57))
+* **typing:** make the code pass pyrefly 1.5.0 ([#444](https://github.com/IS3UniCologne/urban-mobility-simulation/issues/444)) ([3866627](https://github.com/IS3UniCologne/urban-mobility-simulation/commit/38666275c78d9ee45f400077e9072e0d76c28997))
+
+
+### Dependencies
+
+* bump the runtime-dependencies group with 4 updates ([#441](https://github.com/IS3UniCologne/urban-mobility-simulation/issues/441)) ([98b9322](https://github.com/IS3UniCologne/urban-mobility-simulation/commit/98b932253ba3016d487e6e1ddb4d80f1ee5f73b4))
+
 ## [0.5.2](https://github.com/IS3UniCologne/urban-mobility-simulation/compare/v0.5.1...v0.5.2) (2026-11-26)
 
 
