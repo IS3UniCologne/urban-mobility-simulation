@@ -33,8 +33,11 @@ CONFIG_DIRS = sorted(
 
 EXPECTATIONS_FILE = Path("tests/end_to_end/end_to_end_expectations.json")
 
-logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+logger.setLevel(logging.INFO)
+# Each simulation's LogManager clears the root handlers, so the progress lines need their own
+logger.addHandler(logging.StreamHandler())
+logger.propagate = False
 
 
 def recalibrate() -> None:
