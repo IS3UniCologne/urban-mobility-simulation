@@ -1,5 +1,41 @@
 # Changelog
 
+## [0.6.0](https://github.com/IS3UniCologne/urban-mobility-simulation/compare/v0.5.2...v0.6.0) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* **demand_factory:** results change for every scenario (3% to 19% more trip requests in the end-to-end scenarios)
+* results change for every ride-hailing scenario. The end-to-end expectations are recalibrated. The huge change in well_supplied profit is just variance between AV and HV.
+* Python 3.11 and 3.12 are no longer supported.
+* **ride_hailing_allocation_engine:** results change for every ride-hailing scenario
+
+### Features
+
+* support Python 3.13 to 3.15 ([#445](https://github.com/IS3UniCologne/urban-mobility-simulation/issues/445)) ([63b02c1](https://github.com/IS3UniCologne/urban-mobility-simulation/commit/63b02c106061af0bc1c4ad01980c15635b2d271d))
+
+
+### Bug Fixes
+
+* count a driving vehicle from where its current session ends ([#446](https://github.com/IS3UniCologne/urban-mobility-simulation/issues/446)) ([4b04755](https://github.com/IS3UniCologne/urban-mobility-simulation/commit/4b047559cea4b57cc43595c91de5b343b68ebe5b))
+* **demand_factory:** cut an inter-arrival time at the end of its time bucket ([#443](https://github.com/IS3UniCologne/urban-mobility-simulation/issues/443)) ([ddb0739](https://github.com/IS3UniCologne/urban-mobility-simulation/commit/ddb07391d3aa9d5ba0d01345496ecd2c444389f8))
+* **ride_hailing_allocation_engine:** predict the pickup leg from the user's origin ([#437](https://github.com/IS3UniCologne/urban-mobility-simulation/issues/437)) ([b4aa510](https://github.com/IS3UniCologne/urban-mobility-simulation/commit/b4aa5104987e384b153d24172b29f19f27068e57))
+* **typing:** make the code pass pyrefly 1.5.0 ([#444](https://github.com/IS3UniCologne/urban-mobility-simulation/issues/444)) ([3866627](https://github.com/IS3UniCologne/urban-mobility-simulation/commit/38666275c78d9ee45f400077e9072e0d76c28997))
+
+
+### Refactors
+
+* **operations:** type the integrated shared mobility operations ([#438](https://github.com/IS3UniCologne/urban-mobility-simulation/issues/438)) ([296eefe](https://github.com/IS3UniCologne/urban-mobility-simulation/commit/296eefee5c426e974edbb47301e43c66e01b5a1a))
+
+
+### Dependencies
+
+* bump bokeh from 3.10.1 to 3.10.2 in the runtime-dependencies group ([#449](https://github.com/IS3UniCologne/urban-mobility-simulation/issues/449)) ([19a9dd6](https://github.com/IS3UniCologne/urban-mobility-simulation/commit/19a9dd6f9a92693448f1751546a8e4be5154fe59))
+* bump docutils from 0.22.4 to 0.23.1 ([#457](https://github.com/IS3UniCologne/urban-mobility-simulation/issues/457)) ([be4fa44](https://github.com/IS3UniCologne/urban-mobility-simulation/commit/be4fa44ccebbefeeb85324a967f4c21f9abc1562))
+* bump the runtime-dependencies group across 1 directory with 3 updates ([#452](https://github.com/IS3UniCologne/urban-mobility-simulation/issues/452)) ([e8d38fc](https://github.com/IS3UniCologne/urban-mobility-simulation/commit/e8d38fc6d928d6139f2acf9e828814bcbb41a9c5))
+* bump the runtime-dependencies group with 4 updates ([#441](https://github.com/IS3UniCologne/urban-mobility-simulation/issues/441)) ([98b9322](https://github.com/IS3UniCologne/urban-mobility-simulation/commit/98b932253ba3016d487e6e1ddb4d80f1ee5f73b4))
+* bump tornado from 6.6 to 6.6.1 ([#454](https://github.com/IS3UniCologne/urban-mobility-simulation/issues/454)) ([f2b68c3](https://github.com/IS3UniCologne/urban-mobility-simulation/commit/f2b68c3d3f1ef186b838ddb2246cde0de862122d))
+
 ## [0.5.2](https://github.com/IS3UniCologne/urban-mobility-simulation/compare/v0.5.1...v0.5.2) (2026-11-26)
 
 
