@@ -581,6 +581,7 @@ class IntegratedSharedMobilityOperations(Operations):
             # Note that the first element has the distance to the base and all other elements are relative to the first (main) region.
             charging_plan: list[list[PlannedJob]] = []
 
+            # pyrefly: ignore[deprecated]
             for index, row in state.iterrows():
                 next_hex_id = row["hex_id"]
 
@@ -655,6 +656,7 @@ class IntegratedSharedMobilityOperations(Operations):
                         # TODO: is this necessary ?
                         neighbour_states = neighbour_states.sort_values(by="hex_id")
 
+                        # pyrefly: ignore[deprecated]
                         for index_adjacent, row_adjacent in neighbour_states.iterrows():
                             adjacent_hex_id = row_adjacent["hex_id"]
 
@@ -893,6 +895,7 @@ class IntegratedSharedMobilityOperations(Operations):
             # Sort Ascending
             state = state.sort_values(by=[f"Residual_Supply_{mode}", "hex_id"])
 
+            # pyrefly: ignore[deprecated]
             for index, next_hex in state[
                 state[f"Residual_Supply_{mode}"] < 0
             ].iterrows():
@@ -938,6 +941,7 @@ class IntegratedSharedMobilityOperations(Operations):
                 idx = []
                 local_relocation_schedule = []
 
+                # pyrefly: ignore[deprecated]
                 for index, row in distance_to_other_hexagons.iterrows():
                     # Minimum between available vehicles (i.e., only relocate vehicles which are there, now!)
                     vehicle_buffer = 3
@@ -987,6 +991,7 @@ class IntegratedSharedMobilityOperations(Operations):
                 # Pool Relocations and split tasks by capacity of each service worker.
                 tmp_list: list[PlannedJob] = []
                 tmp_counter = 0
+                # pyrefly: ignore[deprecated]
                 for _, row in distance_to_other_hexagons[
                     distance_to_other_hexagons[f"Relocate_{mode}"] > 0
                 ].iterrows():
