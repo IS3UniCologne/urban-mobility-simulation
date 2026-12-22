@@ -52,7 +52,7 @@ class SharedVehicleSearchEngine(SearchEngine):
         self, transport_task: TransportRequest
     ) -> TransportationAlternativeBrowser:
         """
-        Spot all available vehicles to user.
+        Spot all available vehicles to user, each with a route from its position to the destination.
 
         Parameters
         ----------
@@ -74,21 +74,14 @@ class SharedVehicleSearchEngine(SearchEngine):
             parking_vehicles_in_region, key=lambda v: v.uid
         )
 
-        # TODO: Shouldn't we use the vehicles position instead of the task's origin?
-        origin = transport_task.origin
-        destination = transport_task.destination
-
-        # Info about the route - if we distinguish between car/scooter and ks/bike routes, move to for loop
-        # Calc Route
-        route = Route(origin, destination)
-
-        # Calc Distance
-        distance = route.distance  # Euclidean Distance
-
         # Add all available cars to alternative browser
         for vehicle in parking_vehicles_sorted:
             if not isinstance(vehicle, SharedVehicle):
                 continue
+
+            # The user walks to the vehicle, so the trip starts there and not at the request's origin
+            route = Route(vehicle.position, transport_task.destination)
+            distance = route.distance  # Euclidean Distance
 
             # Calc Duration
             duration = vehicle.calculate_travel_time(distance)

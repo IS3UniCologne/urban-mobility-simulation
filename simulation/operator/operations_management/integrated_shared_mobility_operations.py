@@ -599,9 +599,8 @@ class IntegratedSharedMobilityOperations(Operations):
                 if next_hex_id not in already_scheduled_low_vehicles:
                     already_scheduled_low_vehicles[next_hex_id] = 0
 
-                # TODO: we take the last row, the farthest base, not the nearest.
-                selected_base = sorted_base_list.index[-1]
-                selected_base_distance = sorted_base_list[next_hex_id].iloc[-1]
+                selected_base = sorted_base_list.index[0]
+                selected_base_distance = sorted_base_list[next_hex_id].iloc[0]
 
                 while (
                     len(charging_plan) != number_service_workers_per_type
@@ -1017,19 +1016,14 @@ class IntegratedSharedMobilityOperations(Operations):
                         # No more service worker capacity, stop planning
                         break
 
-                    # Remaining capacity of service worker
-                    local_missing_supply = max_capacity_per_unit - tmp_counter
-
-                    local_relocatable_vehicles = min(
-                        vehicles_to_relocate, local_missing_supply
-                    )
-
-                    # Pool Relocation Tasks as worker has still some capacity
-                    if (
-                        tmp_counter + local_relocatable_vehicles
-                        <= max_capacity_per_unit
-                        and local_relocatable_vehicles > 0
+                    # Vehicles that do not fit into this pool go to the next service worker
+                    while (
+                        vehicles_to_relocate > 0
+                        and len(relocation_list) < number_service_workers_per_mode
                     ):
+                        local_relocatable_vehicles = min(
+                            vehicles_to_relocate, max_capacity_per_unit - tmp_counter
+                        )
                         tmp_list.append(
                             (
                                 row["hex_id"],
@@ -1039,17 +1033,13 @@ class IntegratedSharedMobilityOperations(Operations):
                             )
                         )
                         tmp_counter += local_relocatable_vehicles
+                        vehicles_to_relocate -= local_relocatable_vehicles
 
-                        # TODO: once a pool is full, the rest of that region and all of the next region are never planned: should we carry them into the next pool?
-                    else:
                         # Start new pooled task as capacity is depleted of current service worker.
-                        # List of (Origin, Destination, No. Vehicles to Relocate, Distance from Origin to Distance)
-                        if len(tmp_list) > 0:
+                        if tmp_counter == max_capacity_per_unit:
                             relocation_list.append(tmp_list)
-
-                        # Reset
-                        tmp_list = []
-                        tmp_counter = 0
+                            tmp_list = []
+                            tmp_counter = 0
 
                 if (
                     len(relocation_list) < number_service_workers_per_mode
@@ -1085,16 +1075,19 @@ class IntegratedSharedMobilityOperations(Operations):
                     successor_idx = (index_of_destination + 1) % len(tour_sequence)
 
                     # Compare costs of the two possible edges to remove
-                    # TODO: both lookups miss the tuple keys of dist_lookup and return their second argument, a node index: should we read dist_lookup[(a, b)]?
-                    cost_entering_dest = dist_lookup.get(  # pyrefly: ignore[no-matching-overload]
-                        tour_sequence[predecessor_idx],
-                        tour_sequence[index_of_destination],
-                    )
+                    cost_entering_dest = dist_lookup[
+                        (
+                            tour_sequence[predecessor_idx],
+                            tour_sequence[index_of_destination],
+                        )
+                    ]
 
-                    cost_exiting_dest = dist_lookup.get(  # pyrefly: ignore[no-matching-overload]
-                        tour_sequence[index_of_destination],
-                        tour_sequence[successor_idx],
-                    )
+                    cost_exiting_dest = dist_lookup[
+                        (
+                            tour_sequence[index_of_destination],
+                            tour_sequence[successor_idx],
+                        )
+                    ]
 
                     if cost_entering_dest > cost_exiting_dest:
                         # Remove edge entering destination by placing destination at the start
