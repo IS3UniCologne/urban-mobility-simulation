@@ -44,7 +44,7 @@ The file is plain Python, so several operators can share one vehicle definition 
 - Each collected `OperatorConfig` becomes one operator. An operator assigned to a variable and also listed in `OPERATORS` is collected twice.
 - Names that start with an underscore are skipped, so `_shared = RideHailingOperatorConfig(...)` plus `OPERATORS = [_shared]` gives one operator.
 - Pydantic validates a config when the file creates it, so an invalid value fails at import.
-- A fleet takes its supply distribution from the first source that exists: its `SUPPLY_DISTRIBUTION_FILE` in the project folder, the dataset's `supply.parquet` or a distribution derived from the demand. The run stops at start if a `SUPPLY_DISTRIBUTION_FILE` is missing.
+- A fleet takes its supply distribution from the first source that exists: its `SUPPLY_DISTRIBUTION_FILE` in the project folder, the dataset's `supply.parquet` or a distribution derived from the demand. The run stops at start if a `SUPPLY_DISTRIBUTION_FILE` is missing, or if a supply file contains hexagons outside the simulated area.
 - `umosim new-project --operators rh sm` picks the starting templates: ride hailing (`rh`) and shared mobility (`sm`).
 
 ### `population.py`

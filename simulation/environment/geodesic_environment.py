@@ -10,7 +10,7 @@ from simulation.environment.bounding_box import (
     load_or_infer_bounding_box,
     read_demand_hex_ids,
     read_supply_hex_ids,
-    warn_hex_mismatches,
+    validate_hex_coverage,
 )
 from simulation.environment.environment import Environment
 from simulation.environment.hex_layer import load_or_build_hex_layer
@@ -70,7 +70,7 @@ class GeodesicEnvironment(Environment):
         )
         self.addLayer("hex", hex_df)
 
-        warn_hex_mismatches(
+        validate_hex_coverage(
             hex_df, demand_hex_ids, supply_hex_ids_by_path, self._logger
         )
 
