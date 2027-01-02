@@ -81,16 +81,33 @@ def load_or_infer_bounding_box(
     return gpd.GeoDataFrame({"geometry": [hull]}, crs="epsg:4326")
 
 
-def warn_hex_mismatches(
+def validate_hex_coverage(
     hex_df: gpd.GeoDataFrame,
     demand_hex_ids: set[str],
     supply_hex_ids_by_path: dict[Path, set[str]],
     logger: logging.Logger,
 ) -> None:
-    """Warn if demand or supply data references hex IDs outside the hex grid.
+    """Check whether demand and supply data reference hex IDs outside the hex grid.
 
-    Hex IDs outside the grid yield unreachable origins/destinations or supply
-    locations and might indicate a bounding box mismatch.
+    Hex IDs outside the grid might indicate a bounding box mismatch. In the demand they
+    yield unreachable origins/destinations, which is only logged. In the supply they
+    would crash the run as soon as a vehicle is placed there.
+
+    Parameters
+    ----------
+    hex_df : geopandas.GeoDataFrame
+        Hex grid indexed by hex ID.
+    demand_hex_ids : set of str
+        Origin and destination hex IDs from the demand parquet.
+    supply_hex_ids_by_path : dict of (Path, set of str)
+        Hex IDs from each supply parquet that contributes to the simulation.
+    logger : logging.Logger
+        Logger to emit warning messages.
+
+    Raises
+    ------
+    ValueError
+        If a supply parquet contains hex IDs outside the grid.
     """
     hex_set = set(hex_df.index)
     outside = demand_hex_ids - hex_set
@@ -104,9 +121,8 @@ def warn_hex_mismatches(
     for supply_path, supply_hexes in supply_hex_ids_by_path.items():
         outside_supply = supply_hexes - hex_set
         if outside_supply:
-            logger.warning(
-                "%d supply hex ID(s) in %s fall outside the hex grid (e.g. %s).",
-                len(outside_supply),
-                supply_path.name,
-                next(iter(outside_supply)),
+            raise ValueError(
+                f"{len(outside_supply)} supply hex ID(s) in {supply_path.name} fall "
+                f"outside the hex grid (e.g. {min(outside_supply)}). Remove them or "
+                "extend the bounding box."
             )
